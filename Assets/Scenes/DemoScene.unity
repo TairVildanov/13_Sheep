@@ -163,11 +163,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 501ff4ee882c81b4b9b6323e5a36473f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::View.FenceGhostView
+  _camera: {fileID: 519420031}
   _gameController: {fileID: 324687985}
   _boardView: {fileID: 1535521596}
-  _camera: {fileID: 519420031}
-  _currentShape: {fileID: 11400000, guid: 45c2c850931ef6f46a7fc9ccfa1b7520, type: 2}
-  _rotationIndex: 0
 --- !u!1 &301392076
 GameObject:
   m_ObjectHideFlags: 0
@@ -334,6 +332,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.GameController
   _boardView: {fileID: 1535521596}
+  _shapeAssets:
+  - {fileID: 11400000, guid: 45c2c850931ef6f46a7fc9ccfa1b7520, type: 2}
+  - {fileID: 11400000, guid: 1d88389e25cd5e845872df4ab4569c4b, type: 2}
+  - {fileID: 11400000, guid: 7ef06c950f194b9439e55dba87c824a3, type: 2}
+  - {fileID: 11400000, guid: 439acef4497cee241abb3e80da8b409f, type: 2}
+  - {fileID: 11400000, guid: bf466bcfcb34fd442b9e584383ef2715, type: 2}
+  - {fileID: 11400000, guid: 8711aa47450095c4b91c79266a38899d, type: 2}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -556,7 +561,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 1145569599844778098
+    - rid: 1145569599844778098
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -1072,8 +1081,8 @@ Transform:
   m_GameObject: {fileID: 1535521594}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3, y: -1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -4, y: -2, z: 0}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

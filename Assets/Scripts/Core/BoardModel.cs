@@ -11,17 +11,18 @@ namespace Core
 
         public bool IsValidEdge(EdgeCoordinates coordinates)
         {
-            if (GetEdge(coordinates) != EdgeState.Open)
-            {
-                return false;
-            }
-
             if (coordinates.IsHorizontal)
             {
-                return coordinates.Row is >= 0 and <= SIZE && coordinates.Column is >= 0 and < SIZE;
+                if (coordinates.Row is < 0 or > SIZE || coordinates.Column is < 0 or >= SIZE)
+                    return false;
+            }
+            else
+            {
+                if (coordinates.Row is < 0 or >= SIZE || coordinates.Column is < 0 or > SIZE)
+                    return false;
             }
 
-            return coordinates.Row is >= 0 and < SIZE && coordinates.Column is >= 0 and <= SIZE;
+            return GetEdge(coordinates) == EdgeState.Open;
         }
 
         public EdgeState GetEdge(EdgeCoordinates coordinates)

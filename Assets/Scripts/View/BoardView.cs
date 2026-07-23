@@ -9,6 +9,7 @@ namespace View
     {
         [SerializeField]
         private Camera _camera;
+
         [SerializeField]
         private GameObject _cellPrefab;
 
@@ -18,17 +19,20 @@ namespace View
         [SerializeField]
         private GameObject _bushPrefab;
 
+        private int _gridSize;
+
         private void Update()
         {
-            var mousePos = Mouse.current.position.ReadValue();
-            Debug.Log(WorldToCell(_camera.ScreenToWorldPoint(mousePos)));
+            var mousePosition = Mouse.current.position.ReadValue();
+            var cell = WorldToCell(_camera.ScreenToWorldPoint(mousePosition));
+            Debug.Log(cell.HasValue ? cell.Value.ToString() : "null");
         }
 
         public void Refresh(BoardModel board)
         {
             Clear();
-            var size = board.HasSheep.GetLength(0);
-            SpawnCellsAndSheep(board, size);
+            _gridSize = board.HasSheep.GetLength(0);
+            SpawnCellsAndSheep(board, _gridSize);
             SpawnBushes(board);
         }
 
@@ -68,20 +72,29 @@ namespace View
             }
         }
 
-        public static Vector3 EdgeToWorldPosition(EdgeCoordinates edge)
+        public Vector3 EdgeToWorldPosition(EdgeCoordinates edge)
         {
             return edge.IsHorizontal
                 ? new Vector3(edge.Column, edge.Row - 0.5F, 0)
                 : new Vector3(edge.Column - 0.5F, edge.Row, 0);
         }
 
-        public Vector2Int WorldToCell(Vector2 worldPosition)
+        public Vector2Int? WorldToCell(Vector2 worldPosition)
         {
             var localPos = transform.InverseTransformPoint(worldPosition);
             var column = Mathf.RoundToInt(localPos.x);
             var row = Mathf.RoundToInt(localPos.y);
-            column = Mathf.Clamp(column, 0, 6);
-            row = Mathf.Clamp(row, 0, 6);
+
+            if (column < 0 || column >= _gridSize || row < 0 || row >= _gridSize)
+            {
+                return null;
+            }
+
+            if (Mathf.Abs(localPos.x - column) > 0.5f || Mathf.Abs(localPos.y - row) > 0.5f)
+            {
+                return null;
+            }
+
             return new Vector2Int(column, row);
         }
     }
